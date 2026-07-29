@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Organizador Familiar</title>
+
+    <style>
+        /* ========================= */
+/* CONFIGURACIÓN GENERAL */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#E8E8E8;
+}
+
+/* ========================= */
+/* PANTALLAS */
+/* ========================= */
+
+#login,
+#registro,
+#organizador{
+
+    width:100%;
+    min-height:100vh;
+
+}
+
+#registro{
+
+    display:none;
+
+}
+
+#organizador{
+
+    display:none;
+
+}
+
+/* ========================= */
+/* CONTENEDOR */
+/* ========================= */
+
+.contenedor{
+
+    width:400px;
+    background:white;
+    margin:80px auto;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0px 0px 20px rgba(0,0,0,0.25);
+
+}
+
+/* ========================= */
+/* TITULOS */
+/* ========================= */
+
+h1{
+
+    text-align:center;
+    margin-bottom:20px;
+    font-size:40px;
+
+}
+
+h2{
+
+    text-align:center;
+    margin-bottom:25px;
+
+}
+
+/* ========================= */
+/* INPUTS */
+/* ========================= */
+
+input{
+
+    width:100%;
+    padding:13px;
+    margin-top:15px;
+    border:1px solid #999;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+
+}
+
+input:focus{
+
+    border:2px solid #4CAF50;
+
+}
+
+/* ========================= */
+/* CONTRASEÑA */
+/* ========================= */
+
+.password{
+
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+
+}
+
+.password input{
+
+    flex:1;
+    margin-top:0;
+
+}
+
+/* ========================= */
+/* BOTONES */
+/* ========================= */
+
+button{
+
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    transition:0.3s;
+
+}
+
+#btnIngresar,
+#btnCrearCuenta{
+
+    width:100%;
+    padding:13px;
+    background:#4CAF50;
+    color:white;
+    font-size:17px;
+    margin-top:20px;
+
+}
+
+#btnIngresar:hover,
+#btnCrearCuenta:hover{
+
+    background:#2f8f35;
+
+}
+
+/* ========================= */
+/* BOTÓN OJO */
+/* ========================= */
+
+#verLogin,
+#verRegistro{
+
+    width:55px;
+    background:#555;
+    color:white;
+    font-size:18px;
+
+}
+
+#verLogin:hover,
+#verRegistro:hover{
+
+    background:#333;
+
+}
+
+/* ========================= */
+/* BOTÓN ATRÁS */
+/* ========================= */
+
+#volver{
+
+    width:110px;
+    padding:10px;
+    background:#777;
+    color:white;
+    margin-bottom:20px;
+
+}
+
+#volver:hover{
+
+    background:#555;
+
+}
+
+/* ========================= */
+/* CREAR CUENTA */
+/* ========================= */
+
+p{
+
+    text-align:center;
+    margin-top:25px;
+    font-size:16px;
+
+}
+
+a{
+
+    text-decoration:none;
+    color:blue;
+    font-weight:bold;
+
+}
+
+a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ========================= */
+/* BOTÓN CERRAR SESIÓN */
+/* ========================= */
+
+#cerrarSesion{
+
+    width:180px;
+    padding:12px;
+    background:#d9534f;
+    color:white;
+    display:block;
+    margin:20px auto;
+
+}
+
+#cerrarSesion:hover{
+
+    background:#b52b27;
+
+}
+
+/* ========================= */
+/* TABLA */
+/* ========================= */
+
+table{
+
+    width:90%;
+    margin:30px auto;
+    border-collapse:collapse;
+    background:white;
+
+}
+
+th{
+
+    background:#BFBFBF;
+    padding:18px;
+    border:2px solid black;
+    font-size:18px;
+
+}
+
+td{
+
+    border:2px solid black;
+    height:70px;
+    text-align:center;
+    font-size:16px;
+
+}
+
+td:focus{
+
+    background:#FFFFCC;
+    outline:none;
+
+}
+
+/* ========================= */
+/* BIENVENIDA */
+/* ========================= */
+
+#bienvenida{
+
+    display:none;
+    width:100%;
+    height:100vh;
+
+    background:#4CAF50;
+    color:white;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    animation: aparecer 2s;
+
+}
+
+
+#bienvenida h1{
+
+    font-size:70px;
+    font-family:Georgia, serif;
+    margin-bottom:20px;
+
+}
+
+
+#nombreBienvenida{
+
+    font-size:85px;
+    font-family:"Brush Script MT", cursive;
+
+    animation: crecer 1.5s;
+
+}
+
+
+#fraseBienvenida{
+
+    font-size:25px;
+    margin-top:25px;
+
+    opacity:0;
+
+    animation: aparecerFrase 2s forwards;
+    animation-delay:0.5s;
+
+}
+
+
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+@keyframes crecer{
+
+    from{
+
+        transform:scale(0.5);
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+        opacity:1;
+
+    }
+
+}
+
+
+
+@keyframes aparecerFrase{
+
+    from{
+
+        opacity:0;
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- INICIO DE SESIÓN -->
+    <!-- ========================= -->
+
+    <div id="login">
+
+        <div class="contenedor">
+
+            <h1>Organizador Familiar</h1>
+
+            <h2>Iniciar Sesión</h2>
+
+            <input
+            type="email"
+            id="usuarioLogin"
+            placeholder="Correo electrónico">
+
+            <div class="password">
+
+                <input
+                type="password"
+                id="claveLogin"
+                placeholder="Contraseña">
+
+                <button id="verLogin">
+                    👁
+                </button>
+
+            </div>
+
+            <button id="btnIngresar">
+
+                Ingresar
+
+            </button>
+
+            <p>
+
+                ¿No tienes una cuenta?
+
+                <a href="#" id="abrirRegistro">
+
+                    Crear cuenta
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- ========================= -->
+    <!-- CREAR CUENTA -->
+    <!-- ========================= -->
+
+    <div id="registro">
+
+        <div class="contenedor">
+
+            <button id="volver">
+
+                ← Atrás
+
+            </button>
+
+            <h2>Crear Cuenta</h2>
+
+            <input
+            type="text"
+            id="nombreRegistro"
+            placeholder="Nombre">
+
+            <input
+            type="email"
+            id="nuevoUsuario"
+            placeholder="Correo electrónico">
+
+            <div class="password">
+
+                <input
+                type="password"
+                id="nuevaClave"
+                placeholder="Contraseña">
+
+                <button id="verRegistro">
+                    👁
+                </button>
+
+            </div>
+
+            <input
+            type="password"
+            id="confirmarClave"
+            placeholder="Confirmar contraseña">
+
+            <button id="btnCrearCuenta">
+
+                Crear Cuenta
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <!-- ========================= -->
+    <!-- ORGANIZADOR -->
+    <!-- ========================= -->
+
+    <div id="organizador">
+
+        <h1>Horario Familiar</h1>
+
+        <button id="cerrarSesion">
+
+            Cerrar Sesión
+
+        </button>
+
+        <h2>Horario</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Lunes</th>
+                <th>Martes</th>
+                <th>Miércoles</th>
+                <th>Jueves</th>
+                <th>Viernes</th>
+                <th>Sábado</th>
+                <th>Domingo</th>
+
+            </tr>
+
+            <tr>
+
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+
+            </tr>
+
+            <tr>
+
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+
+            </tr>
+
+            <tr>
+
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+
+            </tr>
+
+            <tr>
+
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+
+            </tr>
+
+            <tr>
+
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+
+            </tr>
+
+            <tr>
+
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+
+            </tr>
+
+        </table>
+
+    </div>
+    <!-- ========================= -->
+<!-- BIENVENIDA -->
+<!-- ========================= -->
+
+<div id="bienvenida">
+
+    <h1>Bienvenido</h1>
+
+    <h2 id="nombreBienvenida"></h2>
+
+    <p id="fraseBienvenida">
+        Tu organización comienza aquí
+    </p>
+
+</div>
+
+    <script type="module">
+
+// =======================================
+// IMPORTAR FIREBASE
+// =======================================
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+
+import {
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+
+// =======================================
+// CONFIGURACIÓN DE FIREBASE
+// =======================================
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyApcIRtuuesC39kNohboE9vFuB5N8I_Cpc",
+
+    authDomain:
+    "organizador-familiar-369f7.firebaseapp.com",
+
+    projectId:
+    "organizador-familiar-369f7",
+
+    storageBucket:
+    "organizador-familiar-369f7.firebasestorage.app",
+
+    messagingSenderId:
+    "79723355734",
+
+    appId:
+    "1:79723355734:web:56ac407e8ca65eb4e7e5f7"
+
+};
+
+
+// =======================================
+// INICIAR FIREBASE
+// =======================================
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+// =======================================
+// OBTENER ELEMENTOS
+// =======================================
+
+const login =
+document.getElementById("login");
+
+
+const registro =
+document.getElementById("registro");
+
+
+const organizador =
+document.getElementById("organizador");
+
+
+const bienvenida =
+document.getElementById("bienvenida");
+
+
+const nombreBienvenida =
+document.getElementById("nombreBienvenida");
+
+
+const abrirRegistro =
+document.getElementById("abrirRegistro");
+
+
+const volver =
+document.getElementById("volver");
+
+
+const verLogin =
+document.getElementById("verLogin");
+
+
+const verRegistro =
+document.getElementById("verRegistro");
+
+
+const claveLogin =
+document.getElementById("claveLogin");
+
+
+const nuevaClave =
+document.getElementById("nuevaClave");
+
+
+const confirmarClave =
+document.getElementById("confirmarClave");
+
+
+const btnCrearCuenta =
+document.getElementById("btnCrearCuenta");
+
+
+const btnIngresar =
+document.getElementById("btnIngresar");
+
+
+const cerrarSesion =
+document.getElementById("cerrarSesion");
+
+
+const celdasHorario =
+document.querySelectorAll(
+    "#organizador td"
+);
+
+
+// =======================================
+// ABRIR REGISTRO
+// =======================================
+
+abrirRegistro.addEventListener(
+
+    "click",
+
+    function(event){
+
+        event.preventDefault();
+
+        login.style.display =
+        "none";
+
+        registro.style.display =
+        "block";
+
+    }
+
+);
+
+
+// =======================================
+// VOLVER AL LOGIN
+// =======================================
+
+volver.addEventListener(
+
+    "click",
+
+    function(){
+
+        registro.style.display =
+        "none";
+
+        login.style.display =
+        "block";
+
+    }
+
+);
+
+
+// =======================================
+// MOSTRAR CONTRASEÑA LOGIN
+// =======================================
+
+verLogin.addEventListener(
+
+    "click",
+
+    function(){
+
+        if(
+            claveLogin.type
+            === "password"
+        ){
+
+            claveLogin.type =
+            "text";
+
+            verLogin.innerHTML =
+            "🙈";
+
+        }else{
+
+            claveLogin.type =
+            "password";
+
+            verLogin.innerHTML =
+            "👁";
+
+        }
+
+    }
+
+);
+
+
+// =======================================
+// MOSTRAR CONTRASEÑA REGISTRO
+// =======================================
+
+verRegistro.addEventListener(
+
+    "click",
+
+    function(){
+
+        if(
+            nuevaClave.type
+            === "password"
+        ){
+
+            nuevaClave.type =
+            "text";
+
+            confirmarClave.type =
+            "text";
+
+            verRegistro.innerHTML =
+            "🙈";
+
+        }else{
+
+            nuevaClave.type =
+            "password";
+
+            confirmarClave.type =
+            "password";
+
+            verRegistro.innerHTML =
+            "👁";
+
+        }
+
+    }
+
+);
+
+
+// =======================================
+// CREAR CUENTA
+// =======================================
+
+btnCrearCuenta.addEventListener(
+
+    "click",
+
+    async function(){
+
+        const nombre =
+
+        document
+        .getElementById(
+            "nombreRegistro"
+        )
+        .value
+        .trim();
+
+
+        const correo =
+
+        document
+        .getElementById(
+            "nuevoUsuario"
+        )
+        .value
+        .trim();
+
+
+        const contraseña =
+
+        document
+        .getElementById(
+            "nuevaClave"
+        )
+        .value;
+
+
+        const confirmar =
+
+        document
+        .getElementById(
+            "confirmarClave"
+        )
+        .value;
+
+
+        if(
+
+        nombre === ""
+
+        ||
+
+        correo === ""
+
+        ||
+
+        contraseña === ""
+
+        ||
+
+        confirmar === ""
+
+    ){
+
+            alert(
+
+                "Complete todos los campos."
+
+            );
+
+            return;
+
+        }
+
+
+        if(
+
+            contraseña
+            !==
+            confirmar
+
+        ){
+
+            alert(
+
+                "Las contraseñas no coinciden."
+
+            );
+
+            return;
+
+        }
+
+
+        try{
+
+            const resultado =
+
+await
+createUserWithEmailAndPassword(
+
+    auth,
+
+    correo,
+
+    contraseña
+
+);
+
+
+await setDoc(
+
+    doc(
+
+        db,
+
+        "usuarios",
+
+        resultado.user.uid
+
+    ),
+
+    {
+
+        nombre: nombre,
+
+        correo: correo
+
+    }
+
+);
+
+
+            document
+            .getElementById(
+                "nombreRegistro"
+            )
+            .value = "";
+
+            document
+            .getElementById(
+                "nuevoUsuario"
+            )
+            .value = "";
+
+
+            document
+            .getElementById(
+                "nuevaClave"
+            )
+            .value = "";
+
+
+            document
+            .getElementById(
+                "confirmarClave"
+            )
+            .value = "";
+
+
+            registro.style.display =
+            "none";
+
+
+            bienvenida.style.display =
+            "flex";
+
+
+            nombreBienvenida
+            .textContent =
+
+            nombre;
+
+
+            setTimeout(
+
+                async function(){
+
+                    bienvenida
+                    .style
+                    .display =
+
+                    "none";
+
+
+                    organizador
+                    .style
+                    .display =
+
+                    "block";
+
+
+                    await
+                    cargarHorario();
+
+                },
+
+                2000
+
+            );
+
+
+        }catch(error){
+
+            if(
+
+                error.code
+
+                ===
+
+                "auth/email-already-in-use"
+
+            ){
+
+                alert(
+
+                    "Ese correo ya tiene una cuenta."
+
+                );
+
+            }else if(
+
+                error.code
+
+                ===
+
+                "auth/weak-password"
+
+            ){
+
+                alert(
+
+                    "La contraseña debe tener al menos 6 caracteres."
+
+                );
+
+            }else{
+
+                alert(
+
+                    "No se pudo crear la cuenta."
+
+                );
+
+                console.error(
+                    error
+                );
+
+            }
+
+        }
+
+    }
+
+);
+
+
+// =======================================
+// INICIAR SESIÓN
+// =======================================
+
+btnIngresar.addEventListener(
+
+    "click",
+
+    async function(){
+
+        const correo =
+
+        document
+        .getElementById(
+            "usuarioLogin"
+        )
+        .value
+        .trim();
+
+
+        const contraseña =
+
+        document
+        .getElementById(
+            "claveLogin"
+        )
+        .value;
+
+
+        if(
+
+            correo === ""
+
+            ||
+
+            contraseña === ""
+
+        ){
+
+            alert(
+
+                "Ingrese su correo y contraseña."
+
+            );
+
+            return;
+
+        }
+
+
+        try{
+
+            await
+            signInWithEmailAndPassword(
+
+                auth,
+
+                correo,
+
+                contraseña
+
+            );
+
+
+            login.style.display =
+            "none";
+
+
+            await cargarNombre();
+
+
+            bienvenida.style.display =
+            "flex";
+
+            
+
+
+            setTimeout(
+
+                async function(){
+
+                    bienvenida
+                    .style
+                    .display =
+
+                    "none";
+
+
+                    organizador
+                    .style
+                    .display =
+
+                    "block";
+
+
+                    await
+                    cargarHorario();
+
+                },
+
+                2000
+
+            );
+
+
+        }catch(error){
+
+            alert(
+
+                "Correo o contraseña incorrectos."
+
+            );
+
+            console.error(
+                error
+            );
+
+        }
+
+    }
+
+);
+
+
+// =======================================
+// CERRAR SESIÓN
+// =======================================
+
+cerrarSesion.addEventListener(
+
+    "click",
+
+    async function(){
+
+        try{
+
+            await
+            signOut(auth);
+
+
+            organizador
+            .style
+            .display =
+
+            "none";
+
+
+            login
+            .style
+            .display =
+
+            "block";
+
+
+            document
+            .getElementById(
+                "usuarioLogin"
+            )
+            .value = "";
+
+
+            document
+            .getElementById(
+                "claveLogin"
+            )
+            .value = "";
+
+
+            celdasHorario
+            .forEach(
+
+                function(celda){
+
+                    celda
+                    .innerHTML =
+
+                    "";
+
+                }
+
+            );
+
+
+        }catch(error){
+
+            alert(
+
+                "No se pudo cerrar sesión."
+
+            );
+
+            console.error(
+                error
+            );
+
+        }
+
+    }
+
+);
+
+
+// =======================================
+// GUARDAR HORARIO
+// =======================================
+
+celdasHorario.forEach(
+
+    function(celda){
+
+        celda.addEventListener(
+
+            "input",
+
+            guardarHorario
+
+        );
+
+    }
+
+);
+
+
+async function guardarHorario(){
+
+
+    const usuario =
+
+    auth.currentUser;
+
+
+    if(!usuario){
+
+        return;
+
+    }
+
+
+    const horario = [];
+
+
+    celdasHorario.forEach(
+
+        function(celda){
+
+            horario.push(
+
+                celda.innerHTML
+
+            );
+
+        }
+
+    );
+
+
+    try{
+
+        await setDoc(
+
+            doc(
+
+                db,
+
+                "horarios",
+
+                usuario.uid
+
+            ),
+
+            {
+
+                horario:
+
+                horario
+
+            }
+
+        );
+
+
+    }catch(error){
+
+        console.error(
+
+            "Error al guardar:",
+
+            error
+
+        );
+
+    }
+
+}
+
+
+// =======================================
+// CARGAR HORARIO
+// =======================================
+
+async function cargarHorario(){
+
+
+    const usuario =
+
+    auth.currentUser;
+
+
+    if(!usuario){
+
+        return;
+
+    }
+
+
+    try{
+
+
+        const documento =
+
+        await getDoc(
+
+            doc(
+
+                db,
+
+                "horarios",
+
+                usuario.uid
+
+            )
+
+        );
+
+
+        if(
+
+            documento.exists()
+
+        ){
+
+
+            const datos =
+
+            documento.data();
+
+
+            const horario =
+
+            datos.horario
+
+            ||
+
+            [];
+
+
+            celdasHorario
+            .forEach(
+
+                function(
+
+                    celda,
+
+                    indice
+
+                ){
+
+                    celda
+                    .innerHTML =
+
+                    horario[indice]
+
+                    ||
+
+                    "";
+
+                }
+
+            );
+
+
+        }else{
+
+
+            celdasHorario
+            .forEach(
+
+                function(celda){
+
+                    celda
+                    .innerHTML =
+
+                    "";
+
+                }
+
+            );
+
+        }
+
+
+    }catch(error){
+
+        console.error(
+
+            "Error al cargar:",
+
+            error
+
+        );
+
+    }
+
+}
+
+// =======================================
+// CARGAR NOMBRE DEL USUARIO
+// =======================================
+
+async function cargarNombre(){
+
+    const usuario =
+
+    auth.currentUser;
+
+
+    if(!usuario){
+
+        return;
+
+    }
+
+
+    try{
+
+
+        const documento =
+
+        await getDoc(
+
+            doc(
+
+                db,
+
+                "usuarios",
+
+                usuario.uid
+
+            )
+
+        );
+
+
+        if(
+
+            documento.exists()
+
+        ){
+
+
+            const datos =
+
+            documento.data();
+
+
+            nombreBienvenida
+            .textContent =
+
+            datos.nombre;
+
+
+        }else{
+
+
+            nombreBienvenida
+            .textContent =
+
+            usuario.email;
+
+        }
+
+
+    }catch(error){
+
+
+        console.error(
+
+            "Error al cargar el nombre:",
+
+            error
+
+        );
+
+
+        nombreBienvenida
+        .textContent =
+
+        usuario.email;
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
